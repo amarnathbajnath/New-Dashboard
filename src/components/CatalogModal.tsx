@@ -61,6 +61,8 @@ export const CatalogModal: React.FC<CatalogModalProps> = ({
   const [pendingItem, setPendingItem] = useState<CatalogItem | null>(null);
   const [pendingQty, setPendingQty] = useState<string>('1');
   const qtyInputRef = useRef<HTMLInputElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const shouldFocusSearchRef = useRef(false);
 
   // CSV Import states
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
@@ -84,7 +86,8 @@ export const CatalogModal: React.FC<CatalogModalProps> = ({
     }
   }, [isOpen, targetSectionId, sections]);
 
-  // Auto-focus and select quantity input when quantity prompt opens
+  // Auto-focus and select quantity input when quantity prompt opens,
+  // and return focus to the search field after an item is added
   useEffect(() => {
     if (pendingItem) {
       const timer = setTimeout(() => {
@@ -93,7 +96,15 @@ export const CatalogModal: React.FC<CatalogModalProps> = ({
       }, 30);
       return () => clearTimeout(timer);
     }
-  }, [pendingItem]);
+    if (shouldFocusSearchRef.current && isOpen) {
+      shouldFocusSearchRef.current = false;
+      const timer = setTimeout(() => {
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }, 30);
+      return () => clearTimeout(timer);
+    }
+  }, [pendingItem, isOpen]);
 
   if (!isOpen) return null;
 
@@ -149,6 +160,7 @@ export const CatalogModal: React.FC<CatalogModalProps> = ({
     });
 
     const addedName = pendingItem.description;
+    shouldFocusSearchRef.current = true;
     setPendingItem(null);
     setPendingQty('1');
     setAddedItemName(addedName);
@@ -346,6 +358,7 @@ SRV-010,200A 1-Phase Stainless Steel Meter Base,each,$895.00,1. Service Entrance
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
+                ref={searchInputRef}
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
