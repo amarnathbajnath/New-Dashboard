@@ -104,10 +104,10 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
   <table>
     <thead>
       <tr>
-        <th>Description</th>
         <th>SKU</th>
         <th style="text-align: center;">Qty</th>
         <th>Unit</th>
+        <th>Description</th>
         <th style="text-align: right;">Unit Cost</th>
         <th style="text-align: right;">Amount</th>
       </tr>
@@ -120,12 +120,12 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
         ` : ''}
         ${sec.items.map(item => `
           <tr>
-            <td>${escapeHtml(item.description)}</td>
-            <td style="font-family: monospace; font-size: 11px; color: #64748b;">${escapeHtml(item.sku || '-')}</td>
+            <td style="font-family: monospace; font-size: 11px; color: #64748b; white-space: nowrap;">${escapeHtml(item.sku || '-')}</td>
             <td style="text-align: center; font-family: monospace;">${item.quantity}</td>
             <td>${escapeHtml(item.unit)}</td>
-            <td style="text-align: right; font-family: monospace;">${escapeHtml(formatCurrency(item.unitCost, symbol))}</td>
-            <td style="text-align: right; font-weight: bold; font-family: monospace;">${escapeHtml(formatCurrency((Number(item.quantity) || 0) * (Number(item.unitCost) || 0), symbol))}</td>
+            <td>${escapeHtml(item.description)}</td>
+            <td style="text-align: right; font-family: monospace; white-space: nowrap;">${escapeHtml(formatCurrency(item.unitCost, symbol))}</td>
+            <td style="text-align: right; font-weight: bold; font-family: monospace; white-space: nowrap;">${escapeHtml(formatCurrency((Number(item.quantity) || 0) * (Number(item.unitCost) || 0), symbol))}</td>
           </tr>
         `).join('')}
       `).join('')}
@@ -288,11 +288,11 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
               <table className="w-full text-left text-xs border border-slate-200">
                 <thead>
                   <tr className="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider">
-                    <th className="p-2">Description</th>
                     <th className="p-2 w-20">SKU</th>
-                    <th className="p-2 w-16 text-center">Qty</th>
+                    <th className="p-2 w-14 text-center">Qty</th>
                     <th className="p-2 w-16">Unit</th>
-                    <th className="p-2 w-24 text-right">Unit Price</th>
+                    <th className="p-2">Description</th>
+                    <th className="p-2 w-24 text-right">Unit Cost</th>
                     <th className="p-2 w-24 text-right">Amount</th>
                   </tr>
                 </thead>
@@ -323,14 +323,14 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
                         const lineTotal = (Number(item.quantity) || 0) * (Number(item.unitCost) || 0);
                         return (
                           <tr key={item.id} className="hover:bg-slate-50">
-                            <td className="p-2 pl-4 text-slate-900">{item.description}</td>
-                            <td className="p-2 font-mono text-[10px] text-slate-500">{item.sku || '-'}</td>
+                            <td className="p-2 pl-3 font-mono text-[10px] text-slate-500 whitespace-nowrap">{item.sku || '-'}</td>
                             <td className="p-2 text-center font-mono">{item.quantity}</td>
                             <td className="p-2 text-slate-600">{item.unit}</td>
-                            <td className="p-2 text-right font-mono text-slate-700">
+                            <td className="p-2 text-slate-900">{item.description}</td>
+                            <td className="p-2 text-right font-mono text-slate-700 whitespace-nowrap">
                               {formatCurrency(item.unitCost, symbol)}
                             </td>
-                            <td className="p-2 text-right font-mono font-bold text-slate-900">
+                            <td className="p-2 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
                               {formatCurrency(lineTotal, symbol)}
                             </td>
                           </tr>
